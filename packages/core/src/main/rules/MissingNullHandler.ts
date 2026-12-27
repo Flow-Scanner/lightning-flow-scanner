@@ -53,7 +53,9 @@ export class MissingNullHandler extends RuleCommon implements IRuleDefinition {
       } else if (getElement.element["outputReference"]) {
         resultReferences.push(getElement.element["outputReference"] as string);
       } else if (getElement.element["outputAssignments"]) {
-        const assignments = getElement.element["outputAssignments"] as any[];
+        // A single <outputAssignments> is parsed as an object, not an array
+        const outputAssignments = getElement.element["outputAssignments"] as any;
+        const assignments = Array.isArray(outputAssignments) ? outputAssignments : [outputAssignments];
         for (const a of assignments) {
           resultReferences.push(a.assignToReference);
         }
