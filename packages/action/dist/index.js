@@ -242553,7 +242553,11 @@ let MissingNullHandler = class MissingNullHandler extends _RuleCommon.RuleCommon
             } else if (getElement.element["outputReference"]) {
                 resultReferences.push(getElement.element["outputReference"]);
             } else if (getElement.element["outputAssignments"]) {
-                const assignments = getElement.element["outputAssignments"];
+                // A single <outputAssignments> is parsed as an object, not an array
+                const outputAssignments = getElement.element["outputAssignments"];
+                const assignments = Array.isArray(outputAssignments) ? outputAssignments : [
+                    outputAssignments
+                ];
                 for (const a of assignments){
                     resultReferences.push(a.assignToReference);
                 }
